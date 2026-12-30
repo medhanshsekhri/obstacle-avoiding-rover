@@ -1,8 +1,6 @@
 # Obstacle-Avoiding Rover
 
-A four-wheel Arduino rover that finds its own way with a single ultrasonic sensor. It drives straight until something is in the way, looks right and left, and takes the side with more room.
-
-Final tests, all on this version (v9.7): 5 out of 5 runs worked in each of four setups: a hallway and back, a box on the left, a box on the right, and a surprise box put down mid-run.
+An autonomous four-wheel rover that navigates by ultrasonic time-of-flight ranging. A servo-mounted HC-SR04 measures clearance on each side, and the control logic turns towards the side with more room until the path ahead reads clear.
 
 ## How it works
 
@@ -20,7 +18,7 @@ Final tests, all on this version (v9.7): 5 out of 5 runs worked in each of four 
 - HC-SR04 ultrasonic sensor on an SG90 servo
 - 3S LiPo (11.1 V, 2200 mAh)
 
-About 25 × 15 × 10 cm, 805 g with both batteries.
+25 × 15 × 10 cm, 805 g with both batteries.
 
 ## Pins
 
@@ -44,7 +42,7 @@ About 25 × 15 × 10 cm, 805 g with both batteries.
 
 The motors shut off after 60 seconds, or if the rover stays stuck. Press reset to run again.
 
-## Known limits
+## Limitations and future work
 
 - It needs clear space on the open side. In an earlier, tighter box layout, this code backed up and spun instead of turning cleanly.
 - It can miss thin objects or clip them with a corner, because there is one sensor in the middle.
@@ -52,4 +50,4 @@ The motors shut off after 60 seconds, or if the rover stays stuck. Press reset t
 
 ## Credit
 
-The code was co-made with Claude, Anthropic's AI model. Build, wiring, testing and design decisions by Medhansh Sekhri.
+Code co-made with Claude.
